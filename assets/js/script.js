@@ -282,16 +282,23 @@
     gsap.registerPlugin(ScrollTrigger);
 
     // Smooth scroll dos links de âncora via GSAP (respeita o header fixo).
+    // Se o GSAP/ScrollToPlugin não carregar, não bloqueia o clique:
+    // deixa a rolagem nativa (scroll-behavior: smooth no CSS) agir.
     $$('a[href^="#"]').forEach((link) => {
       link.addEventListener("click", (e) => {
         const alvo = document.querySelector(link.getAttribute("href"));
         if (!alvo || alvo.id === "") return;
+        if (typeof window.gsap === "undefined" || !gsap.plugins || !gsap.plugins.getPlugin("ScrollToPlugin")) return;
         e.preventDefault();
-        gsap.to(window, {
-          duration: 1,
-          ease: "power2.inOut",
-          scrollTo: { y: alvo, offsetY: 84 },
-        });
+        try {
+          gsap.to(window, {
+            duration: 1,
+            ease: "power2.inOut",
+            scrollTo: { y: alvo, offsetY: 84 },
+          });
+        } catch (err) {
+          alvo.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
       });
     });
 
