@@ -302,8 +302,8 @@
       });
     });
 
-    // Parallax do hero.
-    const heroImg = $(".hero-media img");
+    // Parallax do hero (imagem de fundo).
+    const heroImg = $(".hero-bg");
     if (heroImg) {
       gsap.to(heroImg, {
         yPercent: 8,
