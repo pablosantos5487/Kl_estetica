@@ -148,8 +148,8 @@ ul { margin: 0; padding: 0; list-style: none; }
    basta substituir esse arquivo — nada mais muda no layout. */
 .hero { position: relative; padding: 0; overflow: hidden; background: #2a211c; color: var(--kl-ivory); min-height: 100svh; display: flex; align-items: center; }
 .hero-bg-wrap { position: absolute; inset: 0; overflow: hidden; }
-.hero-bg { position: absolute; left: 0; top: -8%; width: 100%; height: 116%; object-fit: cover; object-position: center 20%; }
-.hero-veil { position: absolute; inset: 0; background: linear-gradient(to top, rgba(43, 33, 28, 0.88) 0%, rgba(43, 33, 28, 0.35) 55%, rgba(43, 33, 28, 0.55) 100%); }
+.hero-bg { position: absolute; left: 0; top: -8%; width: 100%; height: 116%; object-fit: cover; object-position: 72% 18%; }
+.hero-veil { position: absolute; inset: 0; background: linear-gradient(to right, rgba(43, 33, 28, 0.85) 0%, rgba(43, 33, 28, 0.55) 42%, rgba(43, 33, 28, 0.18) 68%, rgba(43, 33, 28, 0.35) 100%), linear-gradient(to top, rgba(43, 33, 28, 0.88) 0%, rgba(43, 33, 28, 0.35) 55%, rgba(43, 33, 28, 0.55) 100%); }
 .hero-grid { position: relative; z-index: 2; display: grid; grid-template-columns: 1fr; gap: 0; align-items: center; max-width: 860px; padding: 120px 24px 96px; }
 .hero-text { max-width: 720px; }
 .hero h1 { font-size: clamp(42px, 5.4vw, 62px); line-height: 1.1; color: var(--kl-ivory); }
@@ -263,7 +263,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 .compare-after-wrap { position: absolute; inset: 0; overflow: hidden; width: 100%; clip-path: inset(0 50% 0 0); }
 .compare-after-wrap img { width: 100%; height: 100%; object-fit: cover; }
 .compare-handle {
-  position: absolute; top: 0; bottom: 0; left: 50%; width: 2px; touch-action: none;
+  position: absolute; top: 0; bottom: 0; left: 50%; width: 2px; touch-action: none; z-index: 2;
   background: var(--kl-gold); cursor: ew-resize; transform: translateX(-50%);
 }
 .compare-handle::after {
@@ -275,10 +275,11 @@ ul { margin: 0; padding: 0; list-style: none; }
   box-shadow: 0 8px 24px rgba(105, 85, 72, 0.25);
 }
 .compare-label {
-  position: absolute; top: 16px; font-size: 12px; font-weight: 600;
+  position: absolute; top: 16px; z-index: 3; font-size: 12px; font-weight: 600;
   letter-spacing: 0.12em; text-transform: uppercase;
-  background: rgba(64, 53, 47, 0.6); color: var(--kl-ivory);
+  background: rgba(64, 53, 47, 0.85); color: var(--kl-ivory);
   padding: 7px 14px; border-radius: 999px; pointer-events: none;
+  box-shadow: 0 4px 14px rgba(43, 33, 28, 0.35);
 }
 .compare-label--a { left: 16px; }
 .compare-label--b { right: 16px; }
@@ -372,9 +373,12 @@ ul { margin: 0; padding: 0; list-style: none; }
 .footer-bottom { border-top: 1px solid rgba(197, 164, 119, 0.4); padding-top: 24px; font-size: 13px; opacity: 0.85; display: flex; flex-wrap: wrap; gap: 8px 32px; justify-content: space-between; }
 .footer-bottom p { margin: 0; }
 
-/* ---------- Botão flutuante WhatsApp ---------- */
+/* ---------- Botão flutuante WhatsApp ----------
+   Subido para ficar acima do selo "Built on WIX Headless",
+   que é fixo no canto inferior direito na hospedagem Wix
+   e cobria o botão quando ele ficava a 24px da base. */
 .whatsapp-float {
-  position: fixed; right: 24px; bottom: 24px; z-index: 90;
+  position: fixed; right: 24px; bottom: 104px; z-index: 9999;
   width: 56px; height: 56px; border-radius: 50%;
   background: var(--kl-brown); color: var(--kl-ivory);
   display: flex; align-items: center; justify-content: center;
@@ -495,7 +499,7 @@ ul { margin: 0; padding: 0; list-style: none; }
   .hero-grid { padding: 96px 20px 72px; }
   .hero-actions .btn { width: 100%; }
   .footer-grid { grid-template-columns: 1fr; gap: 32px; }
-  .whatsapp-float { right: 16px; bottom: 16px; }
+  .whatsapp-float { right: 16px; bottom: 96px; }
   .compare { aspect-ratio: 4 / 3; }
 }
 
