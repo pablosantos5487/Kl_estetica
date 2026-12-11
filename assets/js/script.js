@@ -326,27 +326,30 @@
       });
     });
 
-    // Tilt 3D nos cartões (mouse e toque): inclina seguindo o movimento.
-    $$(".proc-card, .pro-card, .result-card").forEach((card) => {
-      const aplicar = (x, y) => {
-        const r = card.getBoundingClientRect();
-        const rx = ((y - r.top) / r.height - 0.5) * -12;
-        const ry = ((x - r.left) / r.width - 0.5) * 14;
-        card.style.transform = `rotateX(${rx}deg) rotateY(${ry}deg) translateY(-6px)`;
-        card.style.boxShadow = "0 30px 60px rgba(105, 85, 72, 0.25)";
-      };
-      card.addEventListener("mousemove", (e) => aplicar(e.clientX, e.clientY));
-      card.addEventListener("mouseleave", () => { card.style.transform = ""; card.style.boxShadow = ""; });
-      card.addEventListener("touchmove", (e) => { if (e.touches[0]) aplicar(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
-    });
+    // Tilt 3D nos cartões — SÓ com mouse (pointer fino). No celular o
+    // toque é rolagem: inclinar o cartão ao rolar deixava os cartões de
+    // procedimentos tortos, em diagonal. Sem tilt no toque.
+    if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+      $$(".proc-card, .pro-card, .result-card").forEach((card) => {
+        const aplicar = (x, y) => {
+          const r = card.getBoundingClientRect();
+          const rx = ((y - r.top) / r.height - 0.5) * -12;
+          const ry = ((x - r.left) / r.width - 0.5) * 14;
+          card.style.transform = `rotateX(${rx}deg) rotateY(${ry}deg) translateY(-6px)`;
+          card.style.boxShadow = "0 30px 60px rgba(105, 85, 72, 0.25)";
+        };
+        card.addEventListener("mousemove", (e) => aplicar(e.clientX, e.clientY));
+        card.addEventListener("mouseleave", () => { card.style.transform = ""; card.style.boxShadow = ""; });
+      });
+    }
 
-    // Microinteração: cartões sobem levemente em cascata ao entrar.
-    gsap.utils.toArray(".proc-card, .pro-card, .result-card").forEach((card, i) => {
+    // Entrada dos cartões: subida suave e uniforme, sem atraso por
+    // coluna (o atraso formava uma onda diagonal ao chegar na seção).
+    gsap.utils.toArray(".proc-card, .pro-card, .result-card").forEach((card) => {
       gsap.from(card, {
         y: 24,
         opacity: 0,
         duration: 0.7,
-        delay: (i % 3) * 0.08,
         ease: "power3.out",
         scrollTrigger: { trigger: card, start: "top 92%" },
       });
