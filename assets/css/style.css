@@ -143,29 +143,27 @@ ul { margin: 0; padding: 0; list-style: none; }
   letter-spacing: 0.12em; text-transform: uppercase; color: var(--kl-brown);
 }
 
-/* ---------- Hero ---------- */
-.hero { position: relative; padding: 0; overflow: hidden; background: var(--kl-ivory); }
-.hero-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 56px; align-items: center; min-height: 640px; padding: 72px 24px; }
-.hero h1 { font-size: clamp(42px, 5.4vw, 62px); line-height: 1.1; }
-.hero h1 em { font-style: italic; color: var(--kl-gold-text); }
-.hero-sub { font-size: 17px; max-width: 52ch; }
+/* ---------- Hero (foto em tela cheia como fundo) ----------
+   A primeira imagem ilustrativa (hero-kl-estetica.webp) fica atrás
+   do texto de abertura. Para trocar pela foto real da cliente,
+   basta substituir esse arquivo — nada mais muda no layout. */
+.hero { position: relative; padding: 0; overflow: hidden; background: #2a211c; color: var(--kl-ivory); min-height: 100svh; display: flex; align-items: center; }
+.hero-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 20%; }
+.hero-veil { position: absolute; inset: 0; background: linear-gradient(to top, rgba(43, 33, 28, 0.88) 0%, rgba(43, 33, 28, 0.35) 55%, rgba(43, 33, 28, 0.55) 100%); }
+.hero-grid { position: relative; z-index: 2; display: grid; grid-template-columns: 1fr; gap: 0; align-items: center; max-width: 860px; padding: 120px 24px 96px; }
+.hero-text { max-width: 720px; }
+.hero h1 { font-size: clamp(42px, 5.4vw, 62px); line-height: 1.1; color: var(--kl-ivory); }
+.hero-sub { font-size: 17px; max-width: 52ch; color: rgba(250, 247, 242, 0.94); }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 16px; margin: 32px 0 20px; }
-.hero-address { font-size: 14px; opacity: 0.85; margin: 0; }
-.hero-media { position: relative; }
-.hero-media img {
-  width: 100%; height: 560px; object-fit: cover; object-position: center 20%;
-  border-radius: var(--radius-card);
-  border: 1px solid var(--kl-nude);
-  box-shadow: var(--kl-shadow);
-}
-.hero-media figcaption {
-  position: absolute; left: 16px; bottom: 16px;
-  background: rgba(64, 53, 47, 0.55); color: var(--kl-ivory);
-  font-size: 12px; padding: 8px 14px; border-radius: 999px;
-}
+.hero-actions .btn--outline { color: var(--kl-ivory); border-color: var(--kl-gold-light); }
+.hero-actions .btn--outline:hover, .hero-actions .btn--outline:focus-visible { background: rgba(250, 247, 242, 0.14); }
+.hero-address { font-size: 14px; opacity: 0.9; margin: 0; color: var(--kl-ivory); }
+.hero-caption { display: inline-block; margin-top: 20px; background: rgba(64, 53, 47, 0.55); color: var(--kl-ivory); font-size: 12px; padding: 8px 14px; border-radius: 999px; }
+.hero-caption code { font-size: 11px; }
+.hero-text .notice { background: rgba(64, 53, 47, 0.55); border-color: rgba(197, 164, 119, 0.5); color: var(--kl-ivory); }
 .hero-logo { margin-bottom: 24px; }
-.hero-logo .brand-monogram { font-size: 44px; }
-.hero-logo .brand-sub { font-size: 12px; }
+.hero-logo .brand-monogram { font-size: 44px; color: var(--kl-gold-light); }
+.hero-logo .brand-sub { font-size: 12px; color: var(--kl-gold-light); }
 
 /* ---------- Diferenciais ---------- */
 .cards-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; }
@@ -414,7 +412,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 }
 @keyframes kl-shimmer { to { background-position: 200% 0; } }
 /* Zoom lento (Ken Burns) na foto do hero + textura de grão + dica de rolagem. */
-.hero-media { animation: kl-kenburns 22s ease-in-out infinite alternate; }
+.hero-bg { animation: kl-kenburns 22s ease-in-out infinite alternate; }
 @keyframes kl-kenburns { from { transform: scale(1); } to { transform: scale(1.06); } }
 .hero-grain {
   position: absolute; inset: 0; opacity: .1; pointer-events: none;
@@ -423,9 +421,9 @@ ul { margin: 0; padding: 0; list-style: none; }
 .scroll-hint {
   position: absolute; right: 28px; bottom: 28px; z-index: 2;
   font-size: 11px; font-weight: 600; letter-spacing: .3em; text-transform: uppercase;
-  color: var(--kl-gold-text); writing-mode: vertical-rl;
+  color: var(--kl-gold-light); writing-mode: vertical-rl;
 }
-.scroll-hint::after { content: ""; display: block; width: 1px; height: 52px; background: var(--kl-gold); margin: 12px auto 0; animation: kl-drip 1.8s ease-in-out infinite; }
+.scroll-hint::after { content: ""; display: block; width: 1px; height: 52px; background: var(--kl-gold-light); margin: 12px auto 0; animation: kl-drip 1.8s ease-in-out infinite; }
 @keyframes kl-drip { 0% { transform: scaleY(0); transform-origin: top; } 55% { transform: scaleY(1); transform-origin: top; } 56% { transform-origin: bottom; } 100% { transform: scaleY(0); transform-origin: bottom; } }
 /* Marquee de serviços. */
 .marquee { background: var(--kl-text); color: var(--kl-beige); overflow: hidden; padding: 16px 0; font-size: 13px; font-weight: 600; letter-spacing: .28em; text-transform: uppercase; white-space: nowrap; }
@@ -466,7 +464,6 @@ ul { margin: 0; padding: 0; list-style: none; }
   .pro-card { grid-template-columns: 1fr; }
   .pro-card img { height: 260px; min-height: 0; }
   .hero-grid { grid-template-columns: 1fr; gap: 40px; min-height: 0; }
-  .hero-media img { height: 420px; }
   .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 40px; }
   .about-grid img { height: 360px; }
   .steps { grid-template-columns: 1fr; }
@@ -495,8 +492,7 @@ ul { margin: 0; padding: 0; list-style: none; }
   .pro-card img { height: 320px; min-height: 0; }
   .form-grid { grid-template-columns: 1fr; }
   .form-wrap { padding: 28px 20px; }
-  .hero-grid { padding: 56px 20px; }
-  .hero-media img { height: 320px; }
+  .hero-grid { padding: 96px 20px 72px; }
   .hero-actions .btn { width: 100%; }
   .footer-grid { grid-template-columns: 1fr; gap: 32px; }
   .whatsapp-float { right: 16px; bottom: 16px; }
