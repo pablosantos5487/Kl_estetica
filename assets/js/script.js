@@ -199,9 +199,14 @@
     inputTel.addEventListener("input", () => {
       const digitos = inputTel.value.replace(/\D/g, "").slice(0, 11);
       let formatado = digitos;
-      if (digitos.length > 2) formatado = `(${digitos.slice(0, 2)}) ${digitos.slice(2)}`;
-      if (digitos.length > 7) formatado = `(${digitos.slice(0, 2)}) ${digitos.slice(2, 7)}-${digitos.slice(7)}`;
-      else if (digitos.length > 6) formatado = `(${digitos.slice(0, 2)}) ${digitos.slice(2)}`;
+      if (digitos.length > 2) {
+        const resto = digitos.slice(2);
+        if (digitos.length <= 10) {
+          formatado = `(${digitos.slice(0, 2)}) ${resto.slice(0, 4)}${resto.length > 4 ? "-" + resto.slice(4) : ""}`;
+        } else {
+          formatado = `(${digitos.slice(0, 2)}) ${resto.slice(0, 5)}-${resto.slice(5)}`;
+        }
+      }
       inputTel.value = formatado;
     });
 
@@ -361,6 +366,20 @@
     document.addEventListener("DOMContentLoaded", initAnimations);
   } else {
     initAnimations();
+  }
+
+  // A4: botão flutuante de WhatsApp some enquanto o hero está
+  // visível (no celular ele cobria o botão do hero).
+  const whatsappFloat = $(".whatsapp-float");
+  const heroSection = $(".hero");
+  if (whatsappFloat && heroSection && "IntersectionObserver" in window) {
+    new IntersectionObserver(
+      (entries) => {
+        const visivel = entries[0] && entries[0].isIntersecting;
+        whatsappFloat.classList.toggle("float-hidden", !!visivel && window.innerWidth <= 640);
+      },
+      { threshold: 0.05 }
+    ).observe(heroSection);
   }
 
   // Ano corrente no rodapé.
