@@ -87,7 +87,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 }
 .btn--primary { background: var(--kl-brown); color: var(--kl-ivory); }
 .btn--primary:hover, .btn--primary:focus-visible { background: var(--kl-text); }
-.btn--gold { background: var(--kl-gold); color: var(--kl-ivory); }
+.btn--gold { background: var(--kl-gold); color: var(--kl-text); }
 .btn--gold:hover, .btn--gold:focus-visible { background: var(--kl-gold-dark); }
 .btn--outline {
   background: transparent; color: var(--kl-brown);
@@ -103,14 +103,13 @@ ul { margin: 0; padding: 0; list-style: none; }
   background: var(--kl-beige); border: 1px solid var(--kl-nude);
   border-radius: 999px; padding: 8px 16px; margin: 0;
 }
-.notice--inline { margin-top: 16px; }
 .notice strong { font-weight: 600; }
 
 /* Selo de demonstração */
 .badge-demo {
   display: inline-block; font-size: 11px; font-weight: 600;
   letter-spacing: 0.14em; text-transform: uppercase;
-  color: var(--kl-brown); background: var(--kl-nude);
+  color: var(--kl-text); background: var(--kl-nude);
   border-radius: 999px; padding: 6px 14px;
 }
 
@@ -148,7 +147,8 @@ ul { margin: 0; padding: 0; list-style: none; }
    do texto de abertura. Para trocar pela foto real da cliente,
    basta substituir esse arquivo — nada mais muda no layout. */
 .hero { position: relative; padding: 0; overflow: hidden; background: #2a211c; color: var(--kl-ivory); min-height: 100svh; display: flex; align-items: center; }
-.hero-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 20%; }
+.hero-bg-wrap { position: absolute; inset: 0; overflow: hidden; }
+.hero-bg { position: absolute; left: 0; top: -8%; width: 100%; height: 116%; object-fit: cover; object-position: center 20%; }
 .hero-veil { position: absolute; inset: 0; background: linear-gradient(to top, rgba(43, 33, 28, 0.88) 0%, rgba(43, 33, 28, 0.35) 55%, rgba(43, 33, 28, 0.55) 100%); }
 .hero-grid { position: relative; z-index: 2; display: grid; grid-template-columns: 1fr; gap: 0; align-items: center; max-width: 860px; padding: 120px 24px 96px; }
 .hero-text { max-width: 720px; }
@@ -157,10 +157,6 @@ ul { margin: 0; padding: 0; list-style: none; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 16px; margin: 32px 0 20px; }
 .hero-actions .btn--outline { color: var(--kl-ivory); border-color: var(--kl-gold-light); }
 .hero-actions .btn--outline:hover, .hero-actions .btn--outline:focus-visible { background: rgba(250, 247, 242, 0.14); }
-.hero-address { font-size: 14px; opacity: 0.9; margin: 0; color: var(--kl-ivory); }
-.hero-caption { display: inline-block; margin-top: 20px; background: rgba(64, 53, 47, 0.55); color: var(--kl-ivory); font-size: 12px; padding: 8px 14px; border-radius: 999px; }
-.hero-caption code { font-size: 11px; }
-.hero-text .notice { background: rgba(64, 53, 47, 0.55); border-color: rgba(197, 164, 119, 0.5); color: var(--kl-ivory); }
 .hero-logo { margin-bottom: 24px; }
 .hero-logo .brand-monogram { font-size: 44px; color: var(--kl-gold-light); }
 .hero-logo .brand-sub { font-size: 12px; color: var(--kl-gold-light); }
@@ -257,7 +253,7 @@ ul { margin: 0; padding: 0; list-style: none; }
   position: relative; max-width: 860px; margin: 0 auto 56px;
   border-radius: var(--radius-card); overflow: hidden;
   border: 1px solid var(--kl-nude); box-shadow: var(--kl-shadow);
-  aspect-ratio: 3 / 2; touch-action: none; user-select: none;
+  aspect-ratio: 3 / 2; touch-action: pan-y; user-select: none;
 }
 .compare img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 /* A imagem "depois" tem sempre a largura do contêiner do comparador:
@@ -267,7 +263,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 .compare-after-wrap { position: absolute; inset: 0; overflow: hidden; width: 100%; clip-path: inset(0 50% 0 0); }
 .compare-after-wrap img { width: 100%; height: 100%; object-fit: cover; }
 .compare-handle {
-  position: absolute; top: 0; bottom: 0; left: 50%; width: 2px;
+  position: absolute; top: 0; bottom: 0; left: 50%; width: 2px; touch-action: none;
   background: var(--kl-gold); cursor: ew-resize; transform: translateX(-50%);
 }
 .compare-handle::after {
@@ -387,6 +383,8 @@ ul { margin: 0; padding: 0; list-style: none; }
   transition: background 0.3s, transform 0.3s;
 }
 .whatsapp-float:hover, .whatsapp-float:focus-visible { background: var(--kl-text); transform: translateY(-2px); }
+.whatsapp-float { transition: background 0.3s, transform 0.3s, opacity 0.3s; }
+.whatsapp-float.float-hidden { opacity: 0; pointer-events: none; transform: translateY(8px); }
 
 /* Amostra: selo discreto no topo */
 .sample-bar {
@@ -412,7 +410,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 }
 @keyframes kl-shimmer { to { background-position: 200% 0; } }
 /* Zoom lento (Ken Burns) na foto do hero + textura de grão + dica de rolagem. */
-.hero-bg { animation: kl-kenburns 22s ease-in-out infinite alternate; }
+.hero-bg-wrap { animation: kl-kenburns 22s ease-in-out infinite alternate; }
 @keyframes kl-kenburns { from { transform: scale(1); } to { transform: scale(1.06); } }
 .hero-grain {
   position: absolute; inset: 0; opacity: .1; pointer-events: none;
@@ -470,7 +468,7 @@ ul { margin: 0; padding: 0; list-style: none; }
   .footer-grid { grid-template-columns: 1fr 1fr; }
 }
 
-@media (max-width: 860px) {
+@media (max-width: 1180px) {
   .main-nav {
     display: none; position: absolute; top: 84px; left: 0; right: 0;
     background: var(--kl-ivory); border-bottom: 1px solid var(--kl-beige);
@@ -485,6 +483,8 @@ ul { margin: 0; padding: 0; list-style: none; }
 }
 
 @media (max-width: 640px) {
+  .hero { min-height: 0; }
+  .hero-grid { padding: 64px 20px 56px; }
   .section { padding: 64px 0; }
   .container { padding: 0 20px; }
   .cards-4, .proc-grid, .results-grid, .pro-grid { grid-template-columns: 1fr; }
